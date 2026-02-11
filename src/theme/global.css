@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-light: #6b21a8;
+    --color-primary-dark: #0b2447;
+    --color-secondary-light: #7c3aed;
+    --color-secondary-dark: #6d28d9;
+    --color-background-light: #f8fafc;
+    --color-background-dark: #071033;
+    --color-glass-light: rgba(255, 255, 255, 0.65);
+    --color-glass-dark: rgba(12, 18, 28, 0.6);
+  }
+}
