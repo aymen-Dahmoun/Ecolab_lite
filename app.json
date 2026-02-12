@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ecolab_lite",
+    "name": "Ecolab Lite",
     "slug": "ecolab_lite",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,6 +16,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.ecolab.lite",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -30,6 +31,11 @@
     "plugins": [
       "expo-localization",
       "expo-sqlite"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ae8410da-92b7-46dd-8df7-24c1e96ea042"
+      }
+    }
   }
 }
