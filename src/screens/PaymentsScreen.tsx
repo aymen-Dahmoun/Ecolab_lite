@@ -5,9 +5,11 @@ import { useStudentStore } from '../store/useStudentStore';
 import { GlassCard } from '../components/GlassCard';
 import { ChevronLeft, ChevronRight, CheckCircle2, Circle, X, Banknote, Landmark } from 'lucide-react-native';
 import { cn } from '../utils/cn';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function PaymentsScreen() {
     const { t } = useTranslation();
+    const insets = useSafeAreaInsets();
     const { students, payments, markPayment } = useStudentStore();
     const [selectedMonth, setSelectedMonth] = useState(new Date().toISOString().substring(0, 7));
     const [isModalVisible, setIsModalVisible] = useState(false);
@@ -47,23 +49,23 @@ export default function PaymentsScreen() {
         .reduce((sum, p) => sum + (parseFloat(p.amount || '0') || 0), 0);
 
     return (
-        <View className="flex-1 bg-white dark:bg-[#071033]">
-            <View className="px-6 pt-8 flex-1">
+        <View className="flex-1 bg-white dark:bg-[#071033]" style={{ paddingTop: insets.top }}>
+            <View className="px-6 pt-4 flex-1">
                 <View className="flex-row justify-between items-end mb-8">
                     <View>
                         <Text className="text-4xl font-black text-[#0b2447] dark:text-white tracking-tighter">
                             {t('payments')}
                         </Text>
-                        <Text className="text-[#6b21a8] font-black uppercase text-[10px] tracking-widest mt-1">Finance Hub</Text>
+                        <Text className="text-[#6b21a8] font-black uppercase text-[10px] tracking-widest mt-1">{t('financeHub')}</Text>
                     </View>
                     <View className="items-end">
-                        <Text className="text-gray-400 font-bold text-[10px] uppercase">Total Collected</Text>
-                        <Text className="text-xl font-black text-[#22c55e]">{totalCollected} DZD</Text>
+                        <Text className="text-gray-400 font-bold text-[10px] uppercase">{t('totalCollected')}</Text>
+                        <Text className="text-xl font-black text-[#6b21a8]">{totalCollected} {t('currency')}</Text>
                     </View>
                 </View>
 
-                <View className="flex-row justify-between items-center mb-10 bg-gray-50 dark:bg-white/5 p-2 rounded-[30px] border border-gray-100 dark:border-white/5 shadow-sm">
-                    <TouchableOpacity onPress={() => changeMonth(-1)} className="p-4 bg-white dark:bg-white/10 rounded-[24px] shadow-sm">
+                <View className="flex-row justify-between items-center mb-10 bg-gray-50 dark:bg-white/5 p-2 rounded-[30px] border border-gray-100 dark:border-white/5">
+                    <TouchableOpacity onPress={() => changeMonth(-1)} className="p-4 bg-white dark:bg-white/10 rounded-[24px]">
                         <ChevronLeft size={20} color="#6b21a8" strokeWidth={3} />
                     </TouchableOpacity>
                     <View className="flex-row items-center">
@@ -72,7 +74,7 @@ export default function PaymentsScreen() {
                             {new Date(selectedMonth).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
                         </Text>
                     </View>
-                    <TouchableOpacity onPress={() => changeMonth(1)} className="p-4 bg-white dark:bg-white/10 rounded-[24px] shadow-sm">
+                    <TouchableOpacity onPress={() => changeMonth(1)} className="p-4 bg-white dark:bg-white/10 rounded-[24px]">
                         <ChevronRight size={20} color="#6b21a8" strokeWidth={3} />
                     </TouchableOpacity>
                 </View>
@@ -89,7 +91,7 @@ export default function PaymentsScreen() {
                                 <GlassCard
                                     className={cn(
                                         "mb-4 flex-row justify-between items-center py-6 px-6 rounded-[32px]",
-                                        paid ? "border-l-8 border-l-[#22c55e]" : "border-l-8 border-l-[#ef4444]"
+                                        paid ? "border-l-8 border-l-[#6b21a8]" : "border-l-8 border-l-gray-300"
                                     )}
                                 >
                                     <View className="flex-1 pr-4">
@@ -97,18 +99,18 @@ export default function PaymentsScreen() {
                                         <View className="flex-row items-center">
                                             <View className={cn(
                                                 "px-3 py-1 rounded-full",
-                                                paid ? "bg-green-100 dark:bg-green-900/40" : "bg-red-100 dark:bg-red-900/40"
+                                                paid ? "bg-purple-100 dark:bg-purple-900/40" : "bg-gray-100 dark:bg-white/10"
                                             )}>
                                                 <Text className={cn(
                                                     "text-[10px] font-black uppercase tracking-widest",
-                                                    paid ? "text-[#22c55e]" : "text-[#ef4444]"
+                                                    paid ? "text-[#6b21a8]" : "text-gray-400"
                                                 )}>
                                                     {paid ? t('paid') : t('pending')}
                                                 </Text>
                                             </View>
                                             {paid && paidRecord.amount && (
                                                 <Text className="text-lg font-black text-gray-400 dark:text-gray-200 ml-4">
-                                                    {paidRecord.amount} <Text className="text-[10px]">DZD</Text>
+                                                    {paidRecord.amount} <Text className="text-[10px]">{t('currency')}</Text>
                                                 </Text>
                                             )}
                                         </View>
@@ -116,9 +118,9 @@ export default function PaymentsScreen() {
 
                                     <View className="bg-gray-100 dark:bg-white/5 p-2 rounded-full">
                                         {paid ? (
-                                            <CheckCircle2 size={32} color="#22c55e" strokeWidth={2.5} />
+                                            <CheckCircle2 size={32} color="#6b21a8" strokeWidth={2.5} />
                                         ) : (
-                                            <Circle size={32} color="#ef4444" strokeWidth={2.5} />
+                                            <Circle size={32} color="#9ca3af" strokeWidth={2.5} />
                                         )}
                                     </View>
                                 </GlassCard>
@@ -128,7 +130,7 @@ export default function PaymentsScreen() {
                     ListEmptyComponent={
                         <View className="items-center justify-center mt-20 opacity-20">
                             <Banknote size={64} color="#6b21a8" />
-                            <Text className="text-gray-500 mt-4 font-black uppercase text-lg tracking-widest">No students found</Text>
+                            <Text className="text-gray-500 mt-4 font-black uppercase text-lg tracking-widest">{t('noStudentsFound')}</Text>
                         </View>
                     }
                 />
@@ -140,7 +142,7 @@ export default function PaymentsScreen() {
                         <View className="flex-row justify-between items-center mb-10">
                             <View>
                                 <Text className="text-2xl font-black text-[#0b2447] dark:text-white uppercase tracking-tighter">{t('amountPaid')}</Text>
-                                <Text className="text-[#6b21a8] font-black text-[10px] uppercase mt-1 tracking-widest">Transaction Record</Text>
+                                <Text className="text-[#6b21a8] font-black text-[10px] uppercase mt-1 tracking-widest">{t('transactionRecord')}</Text>
                             </View>
                             <TouchableOpacity onPress={() => setIsModalVisible(false)} className="bg-gray-100 dark:bg-white/10 p-3 rounded-2xl">
                                 <X size={24} color="#6b7280" strokeWidth={3} />
@@ -152,7 +154,7 @@ export default function PaymentsScreen() {
                                 <Banknote size={32} color="#6b21a8" strokeWidth={2.5} />
                             </View>
                             <View className="flex-1">
-                                <Text className="text-gray-400 font-bold text-[10px] uppercase mb-1">Enter Amount</Text>
+                                <Text className="text-gray-400 font-bold text-[10px] uppercase mb-1">{t('enterAmount')}</Text>
                                 <View className="flex-row items-end">
                                     <TextInput
                                         className="text-[#0b2447] dark:text-white font-black text-5xl flex-1"
@@ -163,14 +165,14 @@ export default function PaymentsScreen() {
                                         onChangeText={setAmount}
                                         autoFocus
                                     />
-                                    <Text className="text-2xl font-black text-[#6b21a8] mb-2 ml-4">DZD</Text>
+                                    <Text className="text-2xl font-black text-[#6b21a8] mb-2 ml-4">{t('currency')}</Text>
                                 </View>
                             </View>
                         </View>
 
                         <TouchableOpacity
                             onPress={handleSavePayment}
-                            className="bg-[#6b21a8] py-6 rounded-[30px] items-center shadow-2xl shadow-purple-900/60"
+                            className="bg-[#6b21a8] py-6 rounded-[30px] items-center"
                         >
                             <Text className="text-white font-black text-xl uppercase tracking-widest">{t('save')}</Text>
                         </TouchableOpacity>

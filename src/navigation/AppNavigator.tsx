@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { LayoutDashboard, Users, CalendarCheck, CreditCard, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import DashboardScreen from '../screens/DashboardScreen';
 import StudentsScreen from '../screens/StudentsScreen';
@@ -13,9 +14,11 @@ import { useThemeStore } from '../store/useThemeStore';
 
 const Tab = createBottomTabNavigator();
 
+
 export default function AppNavigator() {
     const { t } = useTranslation();
     const { isDarkMode } = useThemeStore();
+    const insets = useSafeAreaInsets();
 
     const bgColor = isDarkMode ? '#071033' : '#ffffff';
     const activeColor = '#6b21a8';
@@ -30,9 +33,9 @@ export default function AppNavigator() {
                     borderTopWidth: 1,
                     borderTopColor: isDarkMode ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
                     elevation: 0,
-                    height: Platform.OS === 'ios' ? 90 : 70,
-                    paddingBottom: Platform.OS === 'ios' ? 30 : 12,
-                    paddingTop: 12,
+                    height: (Platform.OS === 'ios' ? 60 : 80) + insets.bottom,
+                    paddingBottom: insets.bottom + 10,
+                    paddingTop: 10,
                 },
                 tabBarActiveTintColor: activeColor,
                 tabBarInactiveTintColor: inactiveColor,

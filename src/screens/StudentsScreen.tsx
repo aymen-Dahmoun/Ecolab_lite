@@ -5,9 +5,11 @@ import { useStudentStore, Student } from '../store/useStudentStore';
 import { GlassCard } from '../components/GlassCard';
 import { Search, Plus, Phone, MessageSquare, X, User, Calendar, CreditCard, ChevronRight, Filter, TrendingUp } from 'lucide-react-native';
 import { cn } from '../utils/cn';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function StudentsScreen() {
     const { t } = useTranslation();
+    const insets = useSafeAreaInsets();
     const { students, addStudent, attendance, payments } = useStudentStore();
     const [search, setSearch] = useState('');
     const [isModalVisible, setIsModalVisible] = useState(false);
@@ -55,23 +57,23 @@ export default function StudentsScreen() {
                     <View className="flex-row items-center">
                         <View className={cn(
                             "p-2 rounded-xl mr-4",
-                            isAttendance ? "bg-blue-100 dark:bg-blue-900/30" : "bg-green-100 dark:bg-green-900/30"
+                            "bg-purple-100 dark:bg-purple-900/30"
                         )}>
-                            {isAttendance ? <Calendar size={16} color="#3b82f6" /> : <CreditCard size={16} color="#22c55e" />}
+                            {isAttendance ? <Calendar size={16} color="#6b21a8" /> : <CreditCard size={16} color="#6b21a8" />}
                         </View>
                         <View>
                             <Text className="text-sm font-bold text-[#0b2447] dark:text-white">
                                 {isAttendance ? item.date : item.month}
                             </Text>
                             <Text className="text-xs text-gray-400 capitalize">
-                                {isAttendance ? t(item.status) : `${t('paid')} ${item.amount ? `- ${item.amount} DZD` : ''}`}
+                                {isAttendance ? t(item.status) : `${t('paid')} ${item.amount ? `- ${item.amount} ${t('currency')}` : ''}`}
                             </Text>
                         </View>
                     </View>
                     {isAttendance && (
                         <View className={cn(
                             "w-3 h-3 rounded-full",
-                            item.status === 'present' ? 'bg-green-500' : item.status === 'absent' ? 'bg-red-500' : item.status === 'late' ? 'bg-purple-500' : 'bg-amber-500'
+                            item.status === 'present' ? 'bg-[#6b21a8]' : item.status === 'late' ? 'bg-[#6b21a8]/60' : 'bg-gray-300'
                         )} />
                     )}
                 </GlassCard>
@@ -80,13 +82,13 @@ export default function StudentsScreen() {
     };
 
     return (
-        <View className="flex-1 bg-white dark:bg-[#071033]">
-            <View className="px-6 pt-8 flex-1">
+        <View className="flex-1 bg-white dark:bg-[#071033]" style={{ paddingTop: insets.top }}>
+            <View className="px-6 pt-4 flex-1">
                 <Text className="text-4xl font-black text-[#0b2447] dark:text-white tracking-tighter mb-8">
                     {t('students')}
                 </Text>
 
-                <View className="flex-row items-center bg-gray-50 dark:bg-white/5 p-5 mb-8 rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm">
+                <View className="flex-row items-center bg-gray-50 dark:bg-white/5 p-5 mb-8 rounded-3xl border border-gray-100 dark:border-white/5">
                     <Search size={22} color="#6b21a8" />
                     <TextInput
                         className="flex-1 ml-4 text-[#0b2447] dark:text-white font-bold text-lg"
@@ -127,7 +129,7 @@ export default function StudentsScreen() {
                     ListEmptyComponent={
                         <View className="items-center justify-center mt-20 opacity-20">
                             <User size={64} color="#6b21a8" />
-                            <Text className="text-gray-500 mt-4 font-black text-lg uppercase tracking-widest">No matching students</Text>
+                            <Text className="text-gray-500 mt-4 font-black text-lg uppercase tracking-widest">{t('noMatchingStudents')}</Text>
                         </View>
                     }
                 />
@@ -136,7 +138,7 @@ export default function StudentsScreen() {
             {/* Advanced FAB */}
             <TouchableOpacity
                 onPress={() => setIsModalVisible(true)}
-                className="absolute bottom-10 right-8 bg-[#6b21a8] w-16 h-16 rounded-3xl items-center justify-center shadow-2xl shadow-purple-900/40 transform rotate-45"
+                className="absolute bottom-10 right-8 bg-[#6b21a8] w-16 h-16 rounded-3xl items-center justify-center transform rotate-45"
             >
                 <View className="transform -rotate-45">
                     <Plus size={32} color="white" strokeWidth={3} />
@@ -169,30 +171,30 @@ export default function StudentsScreen() {
                                     className="flex-1 bg-white py-4 rounded-2xl items-center flex-row justify-center"
                                 >
                                     <Phone size={20} color="#6b21a8" strokeWidth={2.5} />
-                                    <Text className="ml-2 font-black text-[#6b21a8] uppercase text-xs">Call</Text>
+                                    <Text className="ml-2 font-black text-[#6b21a8] uppercase text-xs">{t('call')}</Text>
                                 </TouchableOpacity>
                                 <TouchableOpacity
                                     onPress={() => selectedStudent && Linking.openURL(`sms:${selectedStudent.parentPhone}`)}
                                     className="flex-1 bg-white/20 py-4 rounded-2xl items-center flex-row justify-center border border-white/30"
                                 >
                                     <MessageSquare size={20} color="white" strokeWidth={2.5} />
-                                    <Text className="ml-2 font-black text-white uppercase text-xs">Message</Text>
+                                    <Text className="ml-2 font-black text-white uppercase text-xs">{t('message')}</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
 
                         {/* Quick Stats */}
                         <View className="flex-row justify-around -mt-6 px-6">
-                            <GlassCard className="items-center py-4 px-6 rounded-2xl bg-white dark:bg-[#0c183a] shadow-xl">
-                                <Text className="text-gray-400 text-[10px] font-black uppercase mb-1">Presence</Text>
+                            <GlassCard className="items-center py-4 px-6 rounded-2xl bg-white dark:bg-[#0c183a]">
+                                <Text className="text-gray-400 text-[10px] font-black uppercase mb-1">{t('presence')}</Text>
                                 <Text className="text-xl font-black text-[#6b21a8]">{studentStats?.presenceRate}%</Text>
                             </GlassCard>
-                            <GlassCard className="items-center py-4 px-6 rounded-2xl bg-white dark:bg-[#0c183a] shadow-xl">
-                                <Text className="text-gray-400 text-[10px] font-black uppercase mb-1">Sessions</Text>
+                            <GlassCard className="items-center py-4 px-6 rounded-2xl bg-white dark:bg-[#0c183a]">
+                                <Text className="text-gray-400 text-[10px] font-black uppercase mb-1">{t('sessions')}</Text>
                                 <Text className="text-xl font-black text-[#6b21a8]">{studentStats?.attendance.length}</Text>
                             </GlassCard>
-                            <GlassCard className="items-center py-4 px-6 rounded-2xl bg-white dark:bg-[#0c183a] shadow-xl">
-                                <Text className="text-gray-400 text-[10px] font-black uppercase mb-1">Payments</Text>
+                            <GlassCard className="items-center py-4 px-6 rounded-2xl bg-white dark:bg-[#0c183a]">
+                                <Text className="text-gray-400 text-[10px] font-black uppercase mb-1">{t('payments')}</Text>
                                 <Text className="text-xl font-black text-[#6b21a8]">{studentStats?.payments.length}</Text>
                             </GlassCard>
                         </View>
@@ -200,7 +202,7 @@ export default function StudentsScreen() {
                         {/* History Section */}
                         <View className="flex-1 px-8 pt-10">
                             <View className="flex-row justify-between items-center mb-6">
-                                <Text className="text-2xl font-black text-[#0b2447] dark:text-white">History</Text>
+                                <Text className="text-2xl font-black text-[#0b2447] dark:text-white">{t('history')}</Text>
                                 <View className="flex-row bg-gray-100 dark:bg-white/5 p-1 rounded-xl">
                                     {(['all', 'attendance', 'payments'] as const).map((f) => (
                                         <TouchableOpacity
@@ -208,13 +210,13 @@ export default function StudentsScreen() {
                                             onPress={() => setHistoryFilter(f)}
                                             className={cn(
                                                 "px-3 py-1.5 rounded-lg",
-                                                historyFilter === f ? "bg-white dark:bg-white/10 shadow-sm" : ""
+                                                historyFilter === f ? "bg-white dark:bg-white/10" : ""
                                             )}
                                         >
                                             <Text className={cn(
                                                 "text-[10px] font-black uppercase",
                                                 historyFilter === f ? "text-[#6b21a8] dark:text-white" : "text-gray-400"
-                                            )}>{f === 'all' ? 'All' : f === 'attendance' ? 'Pres' : 'Pay'}</Text>
+                                            )}>{f === 'all' ? t('all') : f === 'attendance' ? t('pres') : t('pay')}</Text>
                                         </TouchableOpacity>
                                     ))}
                                 </View>
@@ -253,7 +255,7 @@ export default function StudentsScreen() {
                             <Text className="text-[10px] font-black text-gray-400 uppercase ml-2 mb-2 tracking-widest">{t('studentName')}</Text>
                             <TextInput
                                 className="bg-gray-50 dark:bg-white/5 p-6 text-[#0b2447] dark:text-white rounded-3xl font-black text-xl border border-gray-100 dark:border-white/5"
-                                placeholder="Full Name"
+                                placeholder={t('studentName')}
                                 placeholderTextColor="#9ca3af"
                                 value={newName}
                                 onChangeText={setNewName}
@@ -274,7 +276,7 @@ export default function StudentsScreen() {
 
                         <TouchableOpacity
                             onPress={handleAddStudent}
-                            className="bg-[#6b21a8] py-6 rounded-3xl items-center shadow-2xl shadow-purple-900/60"
+                            className="bg-[#6b21a8] py-6 rounded-3xl items-center"
                         >
                             <Text className="text-white font-black text-xl uppercase tracking-widest">{t('save')}</Text>
                         </TouchableOpacity>

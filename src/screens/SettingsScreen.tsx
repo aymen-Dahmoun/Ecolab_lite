@@ -5,9 +5,11 @@ import { useThemeStore } from '../store/useThemeStore';
 import { GlassCard } from '../components/GlassCard';
 import { Globe, Moon, Sun, ExternalLink, ChevronRight } from 'lucide-react-native';
 import { cn } from '../utils/cn';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function SettingsScreen() {
     const { t, i18n } = useTranslation();
+    const insets = useSafeAreaInsets();
     const { isDarkMode, toggleTheme } = useThemeStore();
 
     const changeLanguage = async (lng: string) => {
@@ -19,13 +21,13 @@ export default function SettingsScreen() {
     };
 
     return (
-        <View className="flex-1 bg-white dark:bg-[#071033]">
-            <ScrollView className="flex-1 px-6 pt-8" showsVerticalScrollIndicator={false}>
+        <View className="flex-1 bg-white dark:bg-[#071033]" style={{ paddingTop: insets.top }}>
+            <ScrollView className="flex-1 px-6 pt-4" showsVerticalScrollIndicator={false}>
                 <Text className="text-4xl font-extrabold text-[#0b2447] dark:text-white tracking-tight mb-10">{t('settings')}</Text>
-                <Text className="text-gray-400 dark:text-gray-500 font-black uppercase text-xs tracking-widest mb-4 px-1">{t('appearance') || 'Appearance'}</Text>
+                <Text className="text-gray-400 dark:text-gray-500 font-black uppercase text-xs tracking-widest mb-4 px-1">{t('appearance')}</Text>
                 <GlassCard className="mb-10 py-5 px-6 flex-row justify-between items-center rounded-2xl">
                     <View className="flex-row items-center">
-                        <View className={cn("p-3 rounded-2xl", isDarkMode ? "bg-purple-900/40" : "bg-amber-100")}>{isDarkMode ? <Moon size={22} color="#7c3aed" /> : <Sun size={22} color="#f59e0b" />}</View>
+                        <View className={cn("p-3 rounded-2xl", isDarkMode ? "bg-purple-900/40" : "bg-purple-100")}>{isDarkMode ? <Moon size={22} color="#7c3aed" /> : <Sun size={22} color="#6b21a8" />}</View>
                         <Text className="text-xl font-bold text-[#0b2447] dark:text-white ml-4">{isDarkMode ? t('darkMode') : t('lightMode')}</Text>
                     </View>
                     <Switch value={isDarkMode} onValueChange={toggleTheme} trackColor={{ false: "#e5e7eb", true: "#6b21a8" }} thumbColor={"#ffffff"} />
@@ -39,17 +41,17 @@ export default function SettingsScreen() {
                         </TouchableOpacity>
                     ))}
                 </GlassCard>
-                <Text className="text-gray-400 dark:text-gray-500 font-black uppercase text-xs tracking-widest mb-4 px-1">Support</Text>
+                <Text className="text-gray-400 dark:text-gray-500 font-black uppercase text-xs tracking-widest mb-4 px-1">{t('support')}</Text>
                 <TouchableOpacity onPress={() => Linking.openURL('https://ecolabdz.studio')} className="mb-10">
                     <GlassCard className="flex-row justify-between items-center py-6 px-6 rounded-2xl">
                         <View className="flex-row items-center">
-                            <View className="bg-blue-100 dark:bg-blue-900/40 p-3 rounded-2xl"><ExternalLink size={22} color="#2563eb" /></View>
+                            <View className="bg-purple-100 dark:bg-purple-900/40 p-3 rounded-2xl"><ExternalLink size={22} color="#6b21a8" /></View>
                             <Text className="text-xl font-bold text-[#0b2447] dark:text-white ml-4">ecolabdz.studio</Text>
                         </View>
                         <ChevronRight size={20} color="#9ca3af" />
                     </GlassCard>
                 </TouchableOpacity>
-                <View className="items-center py-10 opacity-30"><Text className="text-[#0b2447] dark:text-white font-black tracking-widest text-lg">ECOLAB LITE</Text><Text className="text-gray-500 font-bold mt-1">v1.0.0</Text></View>
+                <View className="items-center py-10 opacity-30"><Text className="text-[#0b2447] dark:text-white font-black tracking-widest text-lg">{t('appName')}</Text><Text className="text-gray-500 font-bold mt-1">v1.0.0</Text></View>
             </ScrollView>
         </View>
     );
